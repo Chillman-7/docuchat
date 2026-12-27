@@ -1,0 +1,4 @@
+# Keep Unix line endings so the server setup script runs on Linux
+* text=auto eol=lf
+*.min.js -text
+*.min.mjs -text
