@@ -4,7 +4,19 @@ Ask questions about a PDF, DOCX or TXT file and get answers based on its text.
 A retrieval-augmented generation (RAG) app built with Streamlit, LangChain,
 Google Gemini and Pinecone.
 
-## How it works
+**[Live demo](https://chillman-7.github.io/docuchat/)**: a browser version that
+uses your own free Gemini API key.
+
+## Two versions
+
+| | Browser version (`web/`) | Server version (`app.py`) |
+|---|---|---|
+| Status | Live on GitHub Pages | Run it locally or deploy it yourself |
+| Built with | JavaScript, Gemini API | Streamlit, LangChain, Gemini, Pinecone |
+| Vector search | Cosine similarity in the browser | Pinecone |
+| API keys | Each visitor enters their own | The owner's, behind a passcode |
+
+## How the server version works
 
 1. **Load**: extract the text (page by page for PDFs).
 2. **Chunk**: split it into overlapping 1,000-character pieces.
@@ -42,6 +54,9 @@ pytest
 The tests run offline and need no API keys.
 
 ## Deploy
+
+**GitHub Pages** serves the `gh-pages` branch, which holds the contents of `web/`.
+Publish changes with `git subtree push --prefix web origin gh-pages`.
 
 **Streamlit Community Cloud**: create an app from this repo with `app.py` as the
 main file, then add these under *Advanced settings > Secrets*:
