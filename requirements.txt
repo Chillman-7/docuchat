@@ -1,0 +1,8 @@
+docx2txt==0.10
+langchain-core==1.9.7
+langchain-google-genai==4.6.1
+langchain-text-splitters==1.2.0
+pinecone==11.1.0
+pypdf==7.4.2
+python-dotenv==1.2.5
+streamlit==1.69.0
