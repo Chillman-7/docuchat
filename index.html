@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Ask questions about a PDF, Word or text document.">
+<title>DocuChat</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>DocuChat</h1>
+  <p>Ask questions about a document and get answers based on its text.</p>
+  <label for="key">Your Gemini API key</label>
+  <input id="key" type="password" autocomplete="off" spellcheck="false">
+  <p class="hint"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a free key</a>.
+    It stays in this tab and is sent only to Google.</p>
+  <label for="file">Document (PDF, DOCX or TXT, up to 10 MB)</label>
+  <input id="file" type="file" accept=".pdf,.docx,.txt">
+  <p class="hint">Your document is read in your browser. Its text is sent to Google Gemini to index it and answer questions.</p>
+  <p id="status" role="status"></p>
+  <div id="chat" aria-live="polite"></div>
+  <form id="ask">
+    <input id="question" aria-label="Question" placeholder="Ask about your document" autocomplete="off">
+    <button id="send">Ask</button>
+  </form>
+  <footer><a href="https://github.com/Chillman-7/docuchat">Source code</a></footer>
+</main>
+<script src="vendor/mammoth.browser.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
